@@ -18,9 +18,9 @@ jobs:
       - name: Unzip project from root if present
         run: |
           if [ -f "TecladoIA-v14.zip" ]; then
-            unzip -o TecladoIA-v14.zip
+            python3 -m zipfile -e TecladoIA-v14.zip .
           elif ls *.zip 1> /dev/null 2>&1; then
-            unzip -o "$(ls *.zip | head -n 1)"
+            python3 -m zipfile -e "$(ls *.zip | head -n 1)" .
           fi
 
       - name: Set up JDK 17
